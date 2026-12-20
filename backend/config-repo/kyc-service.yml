@@ -1,0 +1,23 @@
+server:
+  port: 8088
+spring:
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/shaki_kyc?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+  jpa:
+    hibernate: {ddl-auto: update}
+    properties: {hibernate: {dialect: org.hibernate.dialect.MySQL8Dialect}}
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 60MB
+
+shaki:
+  emergent:
+    llm-key: ${EMERGENT_LLM_KEY:}
+    vision-model: gpt-4o
+  kyc:
+    storage-dir: ${KYC_STORAGE_DIR:./data/kyc}
+    face-match-threshold: 0.75

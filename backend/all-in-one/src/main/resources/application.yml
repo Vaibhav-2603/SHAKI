@@ -1,0 +1,116 @@
+# SHAKI all-in-one: every business service in one app.
+# All values can be overridden with environment variables (Render dashboard).
+server:
+  port: ${PORT:8080}
+  tomcat:
+    threads:
+      max: 30
+
+spring:
+  application:
+    name: shaki-all-in-one
+  main:
+    # Beans start on first use: much faster boot and lower memory on a small instance
+    lazy-initialization: ${LAZY_INIT:true}
+  cloud:
+    config:
+      enabled: false
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration
+  jackson:
+    time-zone: UTC
+    default-property-inclusion: non_null
+    property-naming-strategy: SNAKE_CASE
+    deserialization:
+      fail-on-unknown-properties: false
+
+  # ---- Database ------------------------------------------------------------
+  # Default: in-memory H2 (zero setup; data resets when the instance restarts).
+  # For persistent data set DB_URL / DB_USER / DB_PASSWORD to a MySQL or
+  # Postgres database, e.g. jdbc:mysql://host:3306/shaki?useSSL=true
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:shaki;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+
+  # ---- Redis (OTP codes, live driver locations) -----------------------------
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379}
+      timeout: 3000
+      repositories:
+        enabled: false
+  cache:
+    type: simple
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 20MB
+      max-request-size: 60MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+  health:
+    redis:
+      enabled: false
+
+shaki:
+  jwt:
+    secret: ${JWT_SECRET:change-me-in-render-dashboard-this-is-only-a-local-default-key}
+    access-ttl-ms: 3600000
+    refresh-ttl-ms: 2592000000
+  cors:
+    allowed-origins: ${CORS_ORIGINS:https://*.vercel.app,http://localhost:3000,http://localhost:5173}
+  otp:
+    length: 6
+    ttl-seconds: 300
+    max-attempts: 5
+    resend-cooldown-seconds: 30
+  # Optional integrations. Left blank = demo mode (OTP code is shown in the app,
+  # SMS/payments/push/AI face match are skipped gracefully).
+  twilio:
+    account-sid: ${TWILIO_ACCOUNT_SID:}
+    auth-token: ${TWILIO_AUTH_TOKEN:}
+    phone-number: ${TWILIO_PHONE_NUMBER:}
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID:}
+    key-secret: ${RAZORPAY_KEY_SECRET:}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+    currency: INR
+  vapid:
+    public-key: ${VAPID_PUBLIC:}
+    private-key: ${VAPID_PRIVATE:}
+    subject: ${VAPID_CLAIM_EMAIL:mailto:safety@shaki.app}
+  emergent:
+    llm-key: ${EMERGENT_LLM_KEY:}
+    vision-model: gpt-4o
+  kyc:
+    storage-dir: ${KYC_STORAGE_DIR:/tmp/shaki/kyc}
+    face-match-threshold: 0.75
+  ride:
+    base-fare: 30
+    per-km: 12
+    per-min: 2
+    surge-cap: 2.5
+    share-token-ttl-hours: 12
+
+logging:
+  level:
+    com.shaki: INFO
+    org.hibernate.SQL: WARN

@@ -1,0 +1,74 @@
+@import url("https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&f[]=manrope@800,700,600,500,400&display=swap");
+@import "leaflet/dist/leaflet.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 33% 97%;   /* sand */
+    --foreground: 224 60% 10%;  /* ink */
+    --card: 0 0% 100%;
+    --card-foreground: 224 60% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 60% 10%;
+    --primary: 13 76% 57%;      /* coral */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 30% 94%;
+    --secondary-foreground: 224 60% 10%;
+    --muted: 30 20% 92%;
+    --muted-foreground: 216 15% 40%;
+    --accent: 13 76% 57%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 20% 88%;
+    --input: 30 20% 90%;
+    --ring: 13 76% 57%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+    background: #F8F5F2;
+    color: #0A1128;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+  h1, h2, h3, h4, h5, h6 { font-family: "Cabinet Grotesk", "Manrope", sans-serif; letter-spacing: -0.02em; }
+}
+
+/* Mobile-style scrollbar hidden */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Leaflet premium filter */
+.shaki-map .leaflet-tile-pane { filter: grayscale(28%) sepia(6%) hue-rotate(340deg) brightness(1.02); }
+.leaflet-container { background: #EFE9E1; font-family: "Manrope", sans-serif; }
+/* Keep leaflet's internal panes below any of our overlays. */
+.shaki-map .leaflet-pane,
+.shaki-map .leaflet-top,
+.shaki-map .leaflet-bottom { z-index: 1 !important; }
+
+/* Overline utility */
+.overline { text-transform: uppercase; letter-spacing: 0.16em; font-size: 11px; font-weight: 600; }
+
+/* Shimmer skeleton */
+.shimmer { background: linear-gradient(90deg, #EFE9E1 0px, #F8F5F2 200px, #EFE9E1 400px); background-size: 800px 100%; }
+
+/* Desktop wrapper backdrop */
+.shaki-desktop-bg {
+  background:
+    radial-gradient(1200px 500px at 10% 0%, rgba(226,94,62,0.10), transparent 60%),
+    radial-gradient(900px 500px at 100% 100%, rgba(44,62,80,0.08), transparent 60%),
+    #F8F5F2;
+}
+
+[data-debug-wrapper="true"] { display: contents !important; }

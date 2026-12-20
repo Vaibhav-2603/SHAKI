@@ -1,0 +1,3 @@
+server:
+  port: 8085
+# Location service uses Redis primarily (geo-sets) — no MySQL dependency
